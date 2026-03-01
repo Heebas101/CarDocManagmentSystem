@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}{{ action }} Record — CarDoc Management{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center mb-4 gap-3">
+    <a href="{% url 'records:record_list' %}" class="btn btn-sm btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i>Back
+    </a>
+    <h1 class="h3 mb-0">
+        <i class="bi bi-{% if action == 'Create' %}plus-circle{% else %}pencil{% endif %} me-2 text-primary"></i>
+        {{ action }} Vehicle Record
+        {% if record %}<span class="badge bg-primary ref-badge ms-2">{{ record.reference_number }}</span>{% endif %}
+    </h1>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            <div class="form-section-heading mt-2">Customer Information</div>
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">{{ form.customer_first_name.label }} <span class="text-danger">*</span></label>
+                    {{ form.customer_first_name }}
+                    {% if form.customer_first_name.errors %}<div class="invalid-feedback d-block">{{ form.customer_first_name.errors.0 }}</div>{% endif %}
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">{{ form.customer_last_name.label }} <span class="text-danger">*</span></label>
+                    {{ form.customer_last_name }}
+                    {% if form.customer_last_name.errors %}<div class="invalid-feedback d-block">{{ form.customer_last_name.errors.0 }}</div>{% endif %}
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">{{ form.customer_id_number.label }} <span class="text-danger">*</span></label>
+                    {{ form.customer_id_number }}
+                    {% if form.customer_id_number.errors %}<div class="invalid-feedback d-block">{{ form.customer_id_number.errors.0 }}</div>{% endif %}
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">{{ form.customer_phone.label }} <span class="text-danger">*</span></label>
+                    {{ form.customer_phone }}
+                    {% if form.customer_phone.errors %}<div class="invalid-feedback d-block">{{ form.customer_phone.errors.0 }}</div>{% endif %}
+                </div>
+                <div class="col-12">
+                    <label class="form-label fw-semibold">{{ form.customer_address.label }} <span class="text-danger">*</span></label>
+                    {{ form.customer_address }}
+                    {% if form.customer_address.errors %}<div class="invalid-feedback d-block">{{ form.customer_address.errors.0 }}</div>{% endif %}
+                </div>
+            </div>
+
+            <div class="form-section-heading">Vehicle Information</div>
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">{{ form.vehicle_make.label }} <span class="text-danger">*</span></label>
+                    {{ form.vehicle_make }}
+                    {% if form.vehicle_make.errors %}<div class="invalid-feedback d-block">{{ form.vehicle_make.errors.0 }}</div>{% endif %}
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">{{ form.vehicle_model.label }} <span class="text-danger">*</span></label>
+                    {{ form.vehicle_model }}
+                    {% if form.vehicle_model.errors %}<div class="invalid-feedback d-block">{{ form.vehicle_model.errors.0 }}</div>{% endif %}
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label fw-semibold">{{ form.vehicle_year.label }} <span class="text-danger">*</span></label>
+                    {{ form.vehicle_year }}
+                    {% if form.vehicle_year.errors %}<div class="invalid-feedback d-block">{{ form.vehicle_year.errors.0 }}</div>{% endif %}
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label fw-semibold">{{ form.vehicle_color.label }} <span class="text-danger">*</span></label>
+                    {{ form.vehicle_color }}
+                    {% if form.vehicle_color.errors %}<div class="invalid-feedback d-block">{{ form.vehicle_color.errors.0 }}</div>{% endif %}
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">{{ form.vehicle_vin.label }} <span class="text-danger">*</span></label>
+                    {{ form.vehicle_vin }}
+                    <div class="form-text">17 characters, e.g. 1HGCM82633A123456</div>
+                    {% if form.vehicle_vin.errors %}<div class="invalid-feedback d-block">{{ form.vehicle_vin.errors.0 }}</div>{% endif %}
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">{{ form.vehicle_registration_number.label }} <span class="text-danger">*</span></label>
+                    {{ form.vehicle_registration_number }}
+                    {% if form.vehicle_registration_number.errors %}<div class="invalid-feedback d-block">{{ form.vehicle_registration_number.errors.0 }}</div>{% endif %}
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">{{ form.vehicle_engine_number.label }} <span class="text-danger">*</span></label>
+                    {{ form.vehicle_engine_number }}
+                    {% if form.vehicle_engine_number.errors %}<div class="invalid-feedback d-block">{{ form.vehicle_engine_number.errors.0 }}</div>{% endif %}
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">{{ form.vehicle_mileage.label }} <span class="text-danger">*</span></label>
+                    {{ form.vehicle_mileage }}
+                    {% if form.vehicle_mileage.errors %}<div class="invalid-feedback d-block">{{ form.vehicle_mileage.errors.0 }}</div>{% endif %}
+                </div>
+            </div>
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">{{ form.non_field_errors.0 }}</div>
+            {% endif %}
+
+            <div class="d-flex gap-2 mt-2">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-lg me-1"></i>{{ action }} Record
+                </button>
+                {% if record %}
+                    <a href="{% url 'records:record_detail' record.reference_number %}" class="btn btn-outline-secondary">Cancel</a>
+                {% else %}
+                    <a href="{% url 'records:record_list' %}" class="btn btn-outline-secondary">Cancel</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

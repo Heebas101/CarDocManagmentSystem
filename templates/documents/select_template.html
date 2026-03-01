@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Select Template — {{ record.reference_number }}{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center mb-4 gap-3">
+    <a href="{% url 'records:record_detail' record.reference_number %}" class="btn btn-sm btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i>Back to Record
+    </a>
+    <h1 class="h3 mb-0">
+        <i class="bi bi-file-earmark-arrow-down me-2 text-success"></i>
+        Generate Document for <span class="badge bg-primary ref-badge fs-5">{{ record.reference_number }}</span>
+    </h1>
+</div>
+
+<p class="text-muted mb-4">Select the type of document to generate for
+    <strong>{{ record.customer_full_name }}</strong> —
+    {{ record.vehicle_year }} {{ record.vehicle_make }} {{ record.vehicle_model }}.
+</p>
+
+<div class="row g-3">
+    {% for tmpl in templates %}
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0 hover-lift">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title fw-bold">{{ tmpl.name }}</h5>
+                {% if tmpl.description %}
+                    <p class="card-text text-muted small">{{ tmpl.description }}</p>
+                {% endif %}
+                <div class="mt-auto pt-3">
+                    <a href="{% url 'documents:document_form' record.reference_number tmpl.pk %}"
+                       class="btn btn-success w-100">
+                        <i class="bi bi-arrow-right-circle me-1"></i>Use This Template
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-warning">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            No active document templates found.
+            <a href="{% url 'documents:template_create' %}">Create one first.</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Delete {{ record.reference_number }} — CarDoc Management{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-danger">
+            <div class="card-header bg-danger text-white fw-semibold">
+                <i class="bi bi-exclamation-triangle me-2"></i>Confirm Permanent Deletion
+            </div>
+            <div class="card-body">
+                <p class="mb-3">
+                    You are about to permanently delete vehicle record
+                    <strong class="ref-badge">{{ record.reference_number }}</strong>.
+                    This action <strong>cannot be undone</strong>.
+                </p>
+                <dl class="row small mb-3">
+                    <dt class="col-sm-4 text-muted">Customer</dt>
+                    <dd class="col-sm-8">{{ record.customer_full_name }}</dd>
+                    <dt class="col-sm-4 text-muted">Vehicle</dt>
+                    <dd class="col-sm-8">{{ record.vehicle_year }} {{ record.vehicle_make }} {{ record.vehicle_model }}</dd>
+                    <dt class="col-sm-4 text-muted">VIN</dt>
+                    <dd class="col-sm-8 font-monospace">{{ record.vehicle_vin }}</dd>
+                </dl>
+                <div class="d-flex gap-2">
+                    <form method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash me-1"></i>Yes, Delete Permanently
+                        </button>
+                    </form>
+                    <a href="{% url 'records:record_detail' record.reference_number %}" class="btn btn-outline-secondary">
+                        Cancel
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

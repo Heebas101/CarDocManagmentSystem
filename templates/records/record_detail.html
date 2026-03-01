@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}{{ record.reference_number }} — CarDoc Management{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center mb-4 gap-3 flex-wrap">
+    <a href="{% url 'records:record_list' %}" class="btn btn-sm btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i>Back to Records
+    </a>
+    <h1 class="h3 mb-0">
+        <span class="badge bg-primary ref-badge fs-5">{{ record.reference_number }}</span>
+    </h1>
+    {% if request.user.is_admin %}
+    <div class="ms-auto d-flex gap-2">
+        <a href="{% url 'documents:document_select' record.reference_number %}" class="btn btn-success">
+            <i class="bi bi-file-earmark-arrow-down me-1"></i>Generate Document
+        </a>
+        <a href="{% url 'records:record_edit' record.reference_number %}" class="btn btn-outline-primary">
+            <i class="bi bi-pencil me-1"></i>Edit
+        </a>
+        <a href="{% url 'records:record_delete' record.reference_number %}" class="btn btn-outline-danger">
+            <i class="bi bi-trash me-1"></i>Delete
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+<div class="row g-4">
+    <!-- Customer Info -->
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-header bg-light fw-semibold">
+                <i class="bi bi-person me-2 text-primary"></i>Customer Information
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5 text-muted">Full Name</dt>
+                    <dd class="col-sm-7 fw-semibold">{{ record.customer_full_name }}</dd>
+                    <dt class="col-sm-5 text-muted">ID / Passport</dt>
+                    <dd class="col-sm-7">{{ record.customer_id_number }}</dd>
+                    <dt class="col-sm-5 text-muted">Phone</dt>
+                    <dd class="col-sm-7">{{ record.customer_phone }}</dd>
+                    <dt class="col-sm-5 text-muted">Address</dt>
+                    <dd class="col-sm-7">{{ record.customer_address|linebreaksbr }}</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vehicle Info -->
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-header bg-light fw-semibold">
+                <i class="bi bi-car-front me-2 text-primary"></i>Vehicle Information
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5 text-muted">Make & Model</dt>
+                    <dd class="col-sm-7 fw-semibold">{{ record.vehicle_make }} {{ record.vehicle_model }}</dd>
+                    <dt class="col-sm-5 text-muted">Year</dt>
+                    <dd class="col-sm-7">{{ record.vehicle_year }}</dd>
+                    <dt class="col-sm-5 text-muted">Color</dt>
+                    <dd class="col-sm-7">{{ record.vehicle_color }}</dd>
+                    <dt class="col-sm-5 text-muted">VIN</dt>
+                    <dd class="col-sm-7 font-monospace">{{ record.vehicle_vin }}</dd>
+                    <dt class="col-sm-5 text-muted">Registration</dt>
+                    <dd class="col-sm-7 fw-semibold text-uppercase">{{ record.vehicle_registration_number }}</dd>
+                    <dt class="col-sm-5 text-muted">Engine Number</dt>
+                    <dd class="col-sm-7">{{ record.vehicle_engine_number }}</dd>
+                    <dt class="col-sm-5 text-muted">Mileage</dt>
+                    <dd class="col-sm-7">{{ record.vehicle_mileage|default:"—" }} km</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <!-- Metadata -->
+    <div class="col-12">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-light fw-semibold">
+                <i class="bi bi-info-circle me-2 text-secondary"></i>Record Metadata
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-3 text-muted">Created By</dt>
+                    <dd class="col-sm-3">{{ record.created_by.get_full_name|default:record.created_by.username }}</dd>
+                    <dt class="col-sm-3 text-muted">Created At</dt>
+                    <dd class="col-sm-3">{{ record.created_at|date:"d M Y, H:i" }}</dd>
+                    <dt class="col-sm-3 text-muted">Last Updated</dt>
+                    <dd class="col-sm-3">{{ record.updated_at|date:"d M Y, H:i" }}</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

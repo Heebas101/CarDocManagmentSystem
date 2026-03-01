@@ -1,0 +1,88 @@
+/* ============================================================
+   CarDocManagement — custom styles
+   Bootstrap 5.3 is loaded via CDN in base.html
+   ============================================================ */
+
+/* Sidebar */
+.sidebar {
+    min-height: calc(100vh - 56px);
+    background-color: #1a2035;
+}
+.sidebar .nav-link {
+    color: #adb5bd;
+    border-radius: 0.375rem;
+    padding: 0.5rem 1rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    background-color: #0d6efd22;
+    color: #ffffff;
+}
+.sidebar .nav-link i {
+    width: 1.25rem;
+}
+.sidebar-brand {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+}
+
+/* Tables */
+.table-hover tbody tr:hover {
+    background-color: rgba(13, 110, 253, 0.05);
+}
+
+/* Cards */
+.stat-card {
+    border-left: 4px solid;
+    transition: transform 0.15s ease;
+}
+.stat-card:hover {
+    transform: translateY(-2px);
+}
+
+/* Badges / reference numbers */
+.ref-badge {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+}
+
+/* Forms */
+.form-section-heading {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #6c757d;
+    border-bottom: 1px solid #dee2e6;
+    padding-bottom: 0.25rem;
+    margin-bottom: 1rem;
+}
+
+/* Login page */
+.login-wrapper {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a2035 0%, #0d6efd 100%);
+}
+.login-card {
+    max-width: 420px;
+    width: 100%;
+}
+
+/* Pagination */
+.pagination .page-link {
+    color: #0d6efd;
+}
+.pagination .page-item.active .page-link {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+/* Print / PDF styles */
+@media print {
+    .sidebar, .navbar, .btn, .pagination { display: none !important; }
+    .main-content { margin: 0 !important; padding: 0 !important; }
+}

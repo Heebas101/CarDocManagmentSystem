@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Django
+*.sqlite3
+*.log
+media/
+staticfiles/
+local_settings.py
+
+# Environment variables
+.env
+# (keep .env.example — it's safe to commit)
+
+# Dev/scratch scripts
+check_pdf.py
+test_e2e.py
+
+# Project planning docs (optional — remove these lines if you want them in the repo)
+BuildPlan.md
+DesignPlan.prompt.md
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

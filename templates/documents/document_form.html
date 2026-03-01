@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Generate {{ template.name }} — {{ record.reference_number }}{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center mb-4 gap-3">
+    <a href="{% url 'documents:document_select' record.reference_number %}" class="btn btn-sm btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i>Back
+    </a>
+    <h1 class="h3 mb-0">
+        <i class="bi bi-file-earmark-text me-2 text-success"></i>{{ template.name }}
+        <span class="text-muted fw-normal fs-5">for</span>
+        <span class="badge bg-primary ref-badge fs-5 ms-1">{{ record.reference_number }}</span>
+    </h1>
+</div>
+
+<!-- Record summary -->
+<div class="alert alert-light border mb-4 small">
+    <strong>{{ record.customer_full_name }}</strong> |
+    {{ record.vehicle_year }} {{ record.vehicle_make }} {{ record.vehicle_model }} |
+    Reg: <strong>{{ record.vehicle_registration_number }}</strong> |
+    VIN: <span class="font-monospace">{{ record.vehicle_vin }}</span>
+</div>
+
+<div class="card shadow-sm border-0" style="max-width:600px;">
+    <div class="card-body">
+        {% if form.fields %}
+        <p class="text-muted small mb-3">Please fill in the additional information required for this document.</p>
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% for field in form %}
+            <div class="mb-3">
+                <label for="{{ field.id_for_label }}" class="form-label fw-semibold">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    <div class="invalid-feedback d-block">{{ field.errors.0 }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+            <div class="d-flex gap-2 mt-3">
+                <button type="submit" class="btn btn-success">
+                    <i class="bi bi-file-earmark-arrow-down me-1"></i>Generate PDF
+                </button>
+                <a href="{% url 'documents:document_select' record.reference_number %}" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+        {% else %}
+        <p class="text-muted">This template requires no extra information.</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-success">
+                <i class="bi bi-file-earmark-arrow-down me-1"></i>Generate PDF Now
+            </button>
+        </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
